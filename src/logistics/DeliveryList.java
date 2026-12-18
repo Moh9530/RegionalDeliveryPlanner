@@ -29,6 +29,12 @@ public class DeliveryList {
             throw new IllegalArgumentException("Shipment cannot be null");
         }
 
+        if (containsShipment(shipment.getShipmentId())) {
+            throw new IllegalArgumentException(
+                    "Shipment ID already exists."
+            );
+        }
+
         Node newNode = new Node(shipment);
 
         if (head == null) {
@@ -121,6 +127,26 @@ public class DeliveryList {
             System.out.println(current.data);
             current = current.next;
         }
+    }
+
+    public boolean containsShipment(String shipmentId) {
+
+        if (shipmentId == null || shipmentId.trim().isEmpty()) {
+            return false;
+        }
+
+        Node current = head;
+
+        while (current != null) {
+
+            if (current.data.getShipmentId().equals(shipmentId)) {
+                return true;
+            }
+
+            current = current.next;
+        }
+
+        return false;
     }
 
     // Return number of shipments

@@ -10,7 +10,6 @@ public class Main {
         System.out.println("=================================");
 
 
-        // SHIPMENT TEST
 
         System.out.println("\n--- SHIPMENT TEST ---");
 
@@ -31,7 +30,22 @@ public class Main {
         System.out.println(s3);
 
 
-        // DELIVERY LIST TEST
+
+        System.out.println("\n--- EMPTY DELIVERY LIST TEST ---");
+
+        DeliveryList emptyList = new DeliveryList();
+
+        System.out.println("Initial size: " + emptyList.getSize());
+
+        Shipment firstShipment = new Shipment(
+                "EMPTY-001", 10.0, 1, "Algiers", "Oran"
+        );
+
+        emptyList.addStop(firstShipment);
+
+        System.out.println("Size after insertion: " + emptyList.getSize());
+        emptyList.displayStops();
+
 
         System.out.println("\n--- DELIVERY LIST TEST ---");
 
@@ -57,7 +71,6 @@ public class Main {
                 deliveryList.getSize());
 
 
-        // HUB TREE TEST
 
         System.out.println("\n--- HUB TREE TEST ---");
 
@@ -97,7 +110,6 @@ public class Main {
         }
 
 
-        // GRAPH TEST
 
         System.out.println("\n--- GRAPH TEST ---");
 
@@ -114,7 +126,6 @@ public class Main {
         graph.displayGraph();
 
 
-        // BFS TEST
 
         System.out.println("\n--- BFS TEST ---");
 
@@ -127,6 +138,9 @@ public class Main {
         );
 
 
+        System.out.println("Can Algiers reach itself? " +
+                graph.isReachable("Algiers", "Algiers"));
+
         // DIJKSTRA TEST
 
         System.out.println("\n--- DIJKSTRA TEST ---");
@@ -134,7 +148,6 @@ public class Main {
         graph.dijkstra("Algiers", "Tlemcen");
 
 
-        // DISCONNECTED CITY TEST
 
         System.out.println("\n--- DISCONNECTED CITY TEST ---");
 
@@ -162,11 +175,9 @@ public class Main {
                 deliveryList.getSize());
 
 
-        // DIFFICULT CASES TEST
 
         System.out.println("\n--- DIFFICULT CASES TEST ---");
 
-        // Case 1: Remove a shipment that does not exist
 
         System.out.println("\nCase 1: Removing a non-existing shipment");
 
@@ -174,7 +185,6 @@ public class Main {
                 deliveryList.removeStop("S999"));
 
 
-        // Case 2: Search for a hub that does not exist
 
         System.out.println("\nCase 2: Searching for a non-existing hub");
 
@@ -182,7 +192,6 @@ public class Main {
                 hubTree.searchHub("H999"));
 
 
-        // Case 3: Check reachability to a non-existing city
 
         System.out.println("\nCase 3: Checking a non-existing city");
 
@@ -190,7 +199,26 @@ public class Main {
                 graph.isReachable("Algiers", "Unknown City"));
 
 
-        // PROJECT COMPLETED
+// Case 4: Adding a duplicate shipment ID
+
+        System.out.println("\nCase 4: Adding a duplicate shipment ID");
+
+        try {
+
+            Shipment duplicateShipment = new Shipment(
+                    "S001", 10.0, 1, "Oran", "Algiers"
+            );
+
+            deliveryList.addStop(duplicateShipment);
+
+            System.out.println("Error: Duplicate shipment was accepted.");
+
+        } catch (IllegalArgumentException e) {
+
+            System.out.println("Duplicate rejected successfully!");
+            System.out.println("Message: " + e.getMessage());
+
+        }
 
         System.out.println("\n=================================");
         System.out.println(" ALL TESTS COMPLETED SUCCESSFULLY");

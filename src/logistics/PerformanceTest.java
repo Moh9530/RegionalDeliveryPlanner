@@ -22,6 +22,15 @@ public class PerformanceTest {
 
         System.out.println("Warm-up completed.\n");
 
+        System.out.println("Each measurement is the average of "
+                + MEASURE_RUNS + " runs.");
+
+        System.out.println("Time is measured using System.nanoTime().");
+
+        System.out.println("N represents the number of elements "
+                + "in each data structure.\n");
+
+
         System.out.printf(
                 "%-10s %-18s %-18s %-18s %-18s %-18s %-18s%n",
                 "Size",
@@ -191,9 +200,11 @@ public class PerformanceTest {
 
         results[5] = end - start;
 
+        double expectedDistance = (n - 1) * 10.0;
+
         if (result == null ||
                 result.getPath().isEmpty() ||
-                result.getDistance() != (n - 1) * 10.0) {
+                Math.abs(result.getDistance() - expectedDistance) > 0.000001) {
 
             throw new RuntimeException("Dijkstra test failed!");
         }
